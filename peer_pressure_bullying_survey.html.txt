@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Peer Pressure & Bullying Survey</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    background: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+const questions = [
+"Have you ever done something you didn’t really want to do just to fit in?",
+"Have friends or classmates ever pressured you to do something?",
+"Do you find it difficult to say 'no' when others expect something from you?",
+"Are you afraid of being excluded if you express your own opinion?",
+"Have you ever changed your opinion to be accepted by others?",
+"Have you ever been intentionally insulted or hurt by others?",
+"Have you ever seen someone else being bullied?",
+"Do you think bullying also happens online (e.g. social media or messaging apps)?",
+"Have you ever been laughed at because of your appearance or behavior?",
+"Have you ever felt uncomfortable or unsafe at school because of other students?",
+"Have you ever told someone about bullying?",
+"Do you know who to contact if you are being bullied?",
+"Do you think teachers take bullying seriously?",
+"Would you help if you saw someone being bullied?",
+"Do you think enough is being done at your school to prevent bullying?"
+];
+
+let current = 0;
+
+function showQuestion() {
+    document.getElementById("app").innerHTML = `
+        <h2>Question ${current + 1} of ${questions.length}</h2>
+        <p>${questions[current]}</p>
+        <button onclick="next()">Yes</button>
+        <button onclick="next()">No</button>
+    `;
+}
+
+function next() {
+    current++;
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("app").innerHTML = `
+            <h2>Thank you for participating!</h2>
+            <p>The survey is now complete.</p>
+        `;
+    }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
